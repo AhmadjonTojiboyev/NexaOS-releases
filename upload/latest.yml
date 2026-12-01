@@ -1,0 +1,8 @@
+version: 1.69.0
+files:
+  - url: NexaOS-Setup-1.69.0.exe
+    sha512: g08mcsr1ywL5xO4RrU8BHYUy0KlWtA+Wloj0VKABw1fRs4l/EQcCwMG56f3UBdPp32nmlkyUkMWnFD43WSHdug==
+    size: 132413359
+path: NexaOS-Setup-1.69.0.exe
+sha512: g08mcsr1ywL5xO4RrU8BHYUy0KlWtA+Wloj0VKABw1fRs4l/EQcCwMG56f3UBdPp32nmlkyUkMWnFD43WSHdug==
+releaseDate: '2026-12-01T19:42:22.910Z'
