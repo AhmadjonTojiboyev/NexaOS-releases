@@ -1,0 +1,8 @@
+version: 1.71.0
+files:
+  - url: NexaOS-Setup-1.71.0.exe
+    sha512: a1TMzyFeKBidcOkfulYNYToNfPdvpVpZetUbpzyxrbDkkPkwfzwDykmjZhBGuuZjWu8OcylO+xaAcfMuaVuqCQ==
+    size: 133684685
+path: NexaOS-Setup-1.71.0.exe
+sha512: a1TMzyFeKBidcOkfulYNYToNfPdvpVpZetUbpzyxrbDkkPkwfzwDykmjZhBGuuZjWu8OcylO+xaAcfMuaVuqCQ==
+releaseDate: '2026-12-02T14:49:02.127Z'
