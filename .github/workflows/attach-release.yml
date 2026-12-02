@@ -1,0 +1,32 @@
+# Attaches an installer to its release. The installer is pushed in parts (GitHub refuses files over 100 MB
+# in git), joined here, checked against latest.yml's sha512, then uploaded with the repo's own token.
+name: Attach release files
+on:
+  push:
+    branches: ['upload-*']
+permissions:
+  contents: write
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Join and check
+        run: |
+          set -euo pipefail
+          cd upload
+          exe=$(sed -n 's/^path: //p' latest.yml)
+          want=$(sed -n 's/^sha512: //p' latest.yml)
+          cat "$exe".part-* > "$exe"
+          got=$(openssl dgst -sha512 -binary "$exe" | base64 -w0)
+          echo "want $want"; echo "got $got"
+          test "$want" = "$got"
+          echo "EXE=$exe" >> "$GITHUB_ENV"
+          echo "TAG=v$(sed -n 's/^version: //p' latest.yml)" >> "$GITHUB_ENV"
+      - name: Attach to the release (made here if it does not exist yet)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "NexaOS ${TAG#v}" --notes-file upload/NOTES.md
+          gh release upload "$TAG" "upload/$EXE" upload/latest.yml --clobber --repo "$GITHUB_REPOSITORY"
